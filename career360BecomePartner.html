@@ -1,0 +1,544 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  :root{
+    
+    --ink:#0f172a;
+    --muted:#475569;
+    --line:#e5e7eb;
+    --butter: rgba(255,195,0,.10);
+    --butter-border: rgba(255,195,0,.28);
+    
+  }
+
+  /* ===== Base layout ===== */
+  .ikf-wrap{
+    max-width:1100px;
+    margin:10px auto 0;
+    padding:0 10px;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  .ikf-section{
+    padding:26px 0 32px;
+  }
+
+  .ikf-soft{
+    background:#fff;
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    box-shadow:0 14px 34px rgba(15,23,42,.06);
+    padding:18px 20px;
+  }
+
+  .ikf-h2{
+    font-size:28px;
+    font-weight:700;
+    
+    margin:0 0 14px;
+    text-align:left;
+  }
+
+  /* ================= HERO ================= */
+  .emp-hero{ padding-top:8px; }
+
+  .emp-hero__grid{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  @media(min-width:900px){
+    .emp-hero__grid{
+      display:grid;
+      grid-template-columns:minmax(0,0.9fr) minmax(0,1.2fr); /* text | bigger image */
+      gap:40px;
+      align-items:center;
+    }
+  }
+
+  .emp-hero__left{
+    max-width:760px;
+    display:flex;
+    flex-direction:column;
+    padding-right:8px;
+  }
+
+  .emp-hero__brand{
+    font-size:40px;
+    font-weight:800;
+    margin:0 0 8px;
+    color:var(--ikf-yellow);
+    letter-spacing:.2px;
+  }
+
+  .emp-hero__subtitle{
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+
+  .emp-hero__lead{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+    margin:0 0 6px;
+  }
+
+  .emp-hero__icons{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:12px;
+  }
+  .emp-hero__icon{
+    background:#ffc300;
+    width:80px;
+    height:60px;
+    border-radius:8px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.10);
+  }
+  .emp-hero__icon img{
+    width:30px;
+    height:30px;
+    object-fit:contain;
+  }
+
+  .emp-hero__right{ width:100%; }
+
+  .emp-hero__media{
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(2,6,23,.18), 0 1px 0 var(--line) inset;
+    background:#000;
+    width:100%;
+    aspect-ratio:16 / 9;
+  }
+
+  .emp-hero__img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+  }
+
+  /* ================= WHO CAN PARTNER ================= */
+  .career360-mission p{
+    margin:0 0 12px;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.7;
+  }
+
+  .mission-columns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:8px;
+  }
+  .mission-columns ul{
+    flex:1 1 280px;
+    margin:0;
+    padding-left:20px;
+    list-style:disc;
+  }
+  .mission-columns li{
+    font-size:15px;
+    line-height:1.7;
+    color:#111827;
+    margin-bottom:8px;
+  }
+
+  /* ================= WHY JOIN ================= */
+  .difference-columns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .difference-item{
+    flex:1 1 260px;
+  }
+  .difference-item h3{
+    font-size:18px;
+    font-weight:600;
+    margin:0 0 4px;
+    color:var(--ink);
+  }
+  .difference-item p{
+    margin:0;
+    font-size:15px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+
+  /* ================= STEPS ================= */
+  .career360-steps{
+    display:grid;
+    gap:12px;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:42px 1fr;
+    gap:12px;
+    align-items:flex-start;
+    border-radius:14px;
+    border:1px solid rgba(255,195,0,.35);
+    background:#fff;
+    box-shadow:0 10px 24px rgba(15,23,42,.06);
+    padding:12px 14px;
+  }
+  .step .num{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    color:#111827;
+  }
+  .step h3{
+    font-size:18px;
+    margin:2px 0 4px;
+    color:var(--ink);
+  }
+  .step p{
+    font-size:15px;
+    margin:0;
+    color:var(--muted);
+    line-height:1.6;
+  }
+
+  /* ================= CTA (JOIN) ================= */
+  .career360-join{
+    width:min(1100px,94vw);
+    margin:10px auto 40px;
+    padding:22px 18px 20px;
+    background:
+      radial-gradient(600px 220px at 10% -10%, rgba(255,195,0,.15), transparent 60%),
+      radial-gradient(600px 220px at 90% 110%, rgba(255,195,0,.15), transparent 60%),
+      linear-gradient(180deg, rgba(255,195,0,.12), rgba(255,195,0,.06));
+    border-radius:16px;
+    border:1px solid rgba(255,195,0,.4);
+    box-shadow:0 18px 40px rgba(15,23,42,.10);
+    text-align:center;
+  }
+  .career360-join h2{
+    margin:0 0 8px;
+    font-size:26px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .career360-join .lead{
+    margin:0 auto 14px;
+    max-width:62ch;
+    font-size:15px;
+    line-height:1.7;
+    color:#334155;
+  }
+  .join-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .career360-join .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:800;
+    text-decoration:none;
+    border:1px solid color-mix(in oklab,#ffc300 55%,#000);
+    background:#ffc300;
+    color:#111827;
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+    transition:transform .15s, box-shadow .15s, background .12s, color .12s;
+  }
+  .career360-join .btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 14px 30px rgba(0,0,0,.18);
+  }
+
+  /* ================= FAQ ================= */
+  .faq-container{
+    border-top:1px solid var(--line);
+    margin-top:6px;
+  }
+  .faq-item{
+    border-bottom:1px solid var(--line);
+  }
+  .faq-question{
+    padding:14px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:400;
+    color:var(--ink);
+  }
+  .faq-question:hover{ background:#f9fafb; }
+  .faq-answer{
+    max-height:0;
+    overflow:hidden;
+    padding:0;
+    transition:max-height .3s ease, padding .3s ease;
+  }
+  .faq-question.open + .faq-answer{
+    max-height:260px;
+    padding:8px 0 12px;
+  }
+  .faq-answer p{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .toggle-icon{ font-size:18px; }
+
+  /* ================= Mobile tweaks ================= */
+  @media(max-width:768px){
+    .ikf-wrap{ padding:0 14px; }
+    .emp-hero__media{ aspect-ratio:4 / 3; }
+  }
+</style>
+
+<div class="ikf-wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="emp-hero ikf-section">
+    <div class="emp-hero__grid">
+      <div class="emp-hero__left">
+        <h1 class="emp-hero__brand">Join IKF 360 as a Partner</h1>
+        <p class="emp-hero__subtitle">Be part of India’s football support ecosystem.</p>
+        <p class="emp-hero__lead">
+          India Khelo Football (IKF) is building a trusted ecosystem of verified professionals—coaches,
+          psychologists, tutors, scouts, nutritionists, and more—to guide young footballers toward
+          holistic growth and success. We’re calling on experts and organizations to join us in this mission.
+        </p>
+
+        <div class="emp-hero__icons">
+          <a href="mailto:career360@indiakhelofootball.com" class="emp-hero__icon">
+            <img loading="lazy" src="{% static 'images/career360/Vector1.svg' %}" alt="Email Icon">
+          </a>
+          <a href="https://wa.me/918850119762" target="_blank" rel="noopener" class="emp-hero__icon">
+            <img loading="lazy" src="{% static 'images/career360/vector4.svg' %}" alt="WhatsApp Icon">
+          </a>
+        </div>
+      </div>
+
+      <div class="emp-hero__right">
+  <div class="emp-hero__media ikf-media">
+
+    <img class="emp-hero__img"
+         loading="lazy"
+         src="{% if hero_image and hero_image.image %}{{ hero_image.image.url }}{% else %}{% static 'images/banners/p2.png' %}{% endif %}"
+         alt="IKF Partners Banner" />
+
+    <div class="ikf-caption">
+      {% if hero_image and hero_image.caption %}
+        {{ hero_image.caption }}
+      {% else %}
+        IKF Partners Banner
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ WHO CAN PARTNER ============ -->
+<section class="ikf-section career360-mission">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Who Can Partner</h2>
+    <div class="ikf-soft">
+      <p>We welcome individuals and groups offering support in:</p>
+      <div class="mission-columns">
+        <ul>
+          <li>Football coaching (all levels)</li>
+          <li>Sports psychology and mental wellness</li>
+          <li>Physiotherapy and rehabilitation</li>
+          <li>Academic mentoring and career guidance</li>
+        </ul>
+        <ul>
+          <li>Nutrition and fitness training</li>
+          <li>Talent scouting and sports analysis</li>
+          <li>Football-focused NGOs and educational institutes</li>
+        </ul>
+      </div>
+      <p style="margin-top:8px">
+        If your work empowers young footballers, we want you on board.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY JOIN ============ -->
+<section class="ikf-section career360-difference">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Why Join IKF 360?</h2>
+    <div class="ikf-soft">
+      <div class="difference-columns">
+        <div class="difference-item ikf-soft">
+          <h3>Set Your Own Terms</h3>
+          <p>You define your pricing and service areas.</p>
+        </div>
+        <div class="difference-item ikf-soft">
+          <h3>Become a Vetted Expert</h3>
+          <p>Feature in our trusted, parent-facing directory.</p>
+        </div>
+        <div class="difference-item ikf-soft">
+          <h3>Receive Qualified Referrals</h3>
+          <p>Get matched with families in your region.</p>
+        </div>
+        <div class="difference-item ikf-soft">
+          <h3>Expand Your Network</h3>
+          <p>Connect with peers and professionals nationwide.</p>
+        </div>
+        <div class="difference-item ikf-soft">
+          <h3>Make a Difference</h3>
+          <p>Scale your impact in youth football and build your professional profile.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="ikf-section career360-howitworks">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">How It Works — 3 Simple Steps</h2>
+    <div class="ikf-soft">
+      <div class="career360-steps">
+        <div class="step">
+          <span class="num">1</span>
+          <div>
+            <h3>Apply Easily</h3>
+            <p>
+              Fill a short online form with your credentials and offering.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="num">2</span>
+          <div>
+            <h3>Get Verified</h3>
+            <p>
+              Our team confirms your credentials and may conduct an orientation call.
+            </p>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="num">3</span>
+          <div>
+            <h3>Go Live</h3>
+            <p>
+              Your profile appears in the IKF 360 directory, and you begin receiving inquiries—
+              fully in control of acceptances.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="career360-join">
+  <h2>Take the Next Step</h2>
+  <p class="lead">
+    Join a growing network of professionals shaping football futures in India.
+  </p>
+
+  <div class="join-actions">
+    <a class="btn"
+       href="https://docs.google.com/forms/d/e/1FAIpQLScVUOj2D4rPFjamuimzaXgaiYkuvNzw-mDxMeEhSCuw39jsXg/viewform"
+       target="_blank" rel="noopener">
+      Apply Now
+    </a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="ikf-section faq-section">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Frequently Asked Questions</h2>
+    <div class="ikf-soft">
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Is there any registration fee?<span class="toggle-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>No. Listing on IKF 360 is completely free.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Can I set my pricing?<span class="toggle-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. You decide your fees and services.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Who can register?<span class="toggle-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>
+              Coaches, analysts, academies, wellness experts, and other professionals who support footballers
+              can register.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Can organizations sign up?<span class="toggle-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. Please share a point of contact and basic documentation or brochure.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">
+            Will feedback be collected?<span class="toggle-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. Parents provide reviews after each engagement to ensure quality.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleFAQ(el){
+    el.classList.toggle('open');
+    const icon = el.querySelector('.toggle-icon');
+    icon.textContent = el.classList.contains('open') ? '−' : '+';
+  }
+</script>
+{% endblock content %}

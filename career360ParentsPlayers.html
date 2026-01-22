@@ -1,0 +1,488 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  :root{
+    --ikf-yellow:#ffc300;
+    --ink:#0f172a;
+    --muted:#4b5563;
+    --ring:#e5e7eb;
+    --butter: rgba(255,195,0,.10);
+    --butter-border: rgba(255,195,0,.28);
+  }
+   .ikf-soft{
+    background:#fff;
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    box-shadow:0 14px 34px rgba(15,23,42,.06);
+    padding:18px 20px;
+  } 
+  /* ===== Base layout ===== */
+  .ikf-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 10px;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  .ikf-section{
+    padding:26px 0 32px;
+  }
+
+  /* ===== Reusable cards ===== */
+  .soft-card{
+    background:var(--butter);
+    border:1px solid var(--butter-border);
+    border-radius:12px;
+    box-shadow:0 10px 24px rgba(15,23,42,.06);
+  }
+
+  .ikf-h2{
+    font-size:28px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 12px;
+    text-align:left;
+  }
+
+  /* ================= HERO ================= */
+  .psop-hero{
+    padding-top:32px;
+  }
+  .psop-hero__grid{
+    display:grid;
+    grid-template-columns:minmax(0,0.6fr) minmax(0,0.6fr); /* left smaller, right bigger */
+    gap:24px;
+    align-items:center;
+  }
+  
+/* ======= MOBILE FIXES ======= */
+@media (max-width: 768px) {
+
+  /* hero: stack text + image */
+  .psop-hero__grid{
+    display: grid;
+    grid-template-columns: 1fr;   /* single column */
+    gap: 18px;
+  }
+
+  .psop-title h1{
+    font-size: 32px;
+  }
+
+  .psop-title .lead{
+    font-size: 18px;
+  }
+
+  .psop-title .copy{
+    font-size: 14px;
+  }
+
+  .psop-heroimg{
+    margin-top: 4px;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(15,23,42,.16);
+    aspect-ratio: 4 / 2.5;
+  }
+
+  .psop-heroimg img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* purpose lists: full-width on mobile */
+  .psop-cols{
+    flex-direction: column;
+  }
+
+  .psop-cols ul{
+    flex: 1 1 100%;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+}
+
+
+
+
+  .psop-title h1{
+    font-size:48px;
+    font-weight:800;
+    margin:0 0 6px;
+    
+  }
+  .psop-title .lead{
+    font-size:24px;
+    font-weight:600;
+    margin:0 0 12px;
+    color:var(--ink);
+  }
+  .psop-title .copy{
+    font-size:16px;
+    line-height:1.7;
+    color:var(--muted);
+    margin:0 0 10px;
+    max-width:70ch;
+  }
+
+  .psop-icons{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:10px;
+  }
+  .psop-icon{
+    width:80px;
+    height:60px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:var(--ikf-yellow);
+    box-shadow:0 2px 6px rgba(0,0,0,.12);
+  }
+  .psop-icon img{
+    width:32px;
+    height:32px;
+    object-fit:contain;
+  }
+
+  .psop-heroimg{
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 18px 44px rgba(15,23,42,.18);
+  background:#000;
+  aspect-ratio: 4 / 2.5;   /* taller than 16/9 */
+}
+
+.psop-heroimg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  max-height:none;
+}
+
+
+  /* ================= PURPOSE ================= */
+  .psop-purpose .psop-cols{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    justify-content:space-between;
+  }
+  .psop-cols ul{
+    flex:1 1 45%;
+    margin:0;
+    padding:14px 18px;
+    list-style:disc inside;
+  }
+  .psop-cols li{
+    font-size:15px;
+    line-height:1.7;
+    color:#333;
+    margin-bottom:10px;
+  }
+
+  /* ================= STEPS ================= */
+  .psop-steplist{
+    display:grid;
+    gap:12px;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:12px;
+    align-items:flex-start;
+    
+    border:1px solid var(--butter-border);
+    border-radius:12px;
+    padding:12px 14px;
+    box-shadow:0 10px 24px rgba(15,23,42,.06);
+  }
+  .step .num{
+    width:48px;
+    height:48px;
+    border-radius:12px;
+    background:var(--ikf-yellow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    color:#111827;
+    box-shadow:inset 0 -2px 0 rgba(0,0,0,.08);
+  }
+  .step h3{
+    margin:2px 0 6px;
+    font-size:18px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .step p,
+  .step ul{
+    margin:0;
+    font-size:15px;
+    color:var(--muted);
+    line-height:1.7;
+  }
+  .step ul{
+    padding-left:18px;
+    list-style:disc;
+  }
+
+  /* ================= WHAT YOU'LL GAIN ================= */
+  .gain-wrap{
+    padding:12px;
+  }
+  .gain-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    font-size:15px;
+    color:#111;
+    background:#fff;
+    border:1px solid var(--ring);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 0 1px var(--ring) inset;
+  }
+  .gain-table th,
+  .gain-table td{
+    padding:14px 16px;
+    text-align:left;
+    border-bottom:1px solid var(--ring);
+  }
+  .gain-table th{
+    background:#fffef5;
+    font-weight:700;
+  }
+  .gain-table tr:last-child td{
+    border-bottom:none;
+  }
+
+  /* ================= CTA ================= */
+  .psop-cta .cta-card{
+    background:
+      radial-gradient(600px 220px at 10% -10%, rgba(255,195,0,.12), transparent 60%),
+      radial-gradient(600px 220px at 90% 110%, rgba(255,195,0,.10), transparent 60%),
+      linear-gradient(180deg, rgba(255,195,0,.12), rgba(255,195,0,.06));
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+    padding:22px 18px 20px;
+    text-align:center;
+  }
+  .cta-card h2{
+    margin:0 0 8px;
+    font-size:26px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .cta-card p{
+    margin:0 0 12px;
+    font-size:15px;
+    line-height:1.7;
+    color:#334155;
+  }
+  .cta-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:800;
+    text-decoration:none;
+    border:1px solid color-mix(in oklab, var(--ikf-yellow) 55%, #000);
+    background:var(--ikf-yellow);
+    color:#111827;
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+    transition:transform .15s ease, box-shadow .15s ease, background .12s ease, color .12s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 14px 30px rgba(0,0,0,.18);
+  }
+
+  /* ================= Responsive ================= */
+  @media (max-width:768px){
+    .psop-title h1{ font-size:36px; }
+    .psop-title .lead{ font-size:20px; }
+    .psop-heroimg img{ max-height:280px; }
+    .psop-cols ul{ flex:1 1 100%; }
+  }
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="ikf-section psop-hero">
+  <div class="ikf-wrap psop-hero__grid">
+    <div class="psop-title">
+      <h1>Parent SOP</h1>
+      <p class="lead"><strong>Clarity for parents. Pathways for players.</strong></p>
+      <p class="copy">
+        IKF Parent SOP is a simple, parent-first framework for supporting your child’s football journey under
+        <strong>IKF 360</strong>. It sets clear expectations, structure, and roles—so families can make confident,
+        balanced decisions.
+      </p>
+      <p class="copy">
+        In short: guidelines that help you champion both <em>football</em> and <em>education</em>, with zero pressure
+        and full transparency.
+      </p>
+
+      <div class="psop-icons">
+        <a href="mailto:career360@indiakhelofootball.com" class="psop-icon">
+          <img loading="lazy" src="{% static 'images/career360/Vector1.svg' %}" alt="Email">
+        </a>
+        <a href="https://wa.me/918850119762" target="_blank" rel="noopener" class="psop-icon">
+          <img loading="lazy" src="{% static 'images/career360/vector4.svg' %}" alt="WhatsApp">
+        </a>
+      </div>
+    </div>
+
+    <div class="psop-heroimg ikf-media">
+  <img loading="lazy"
+       src="{% if hero_image and hero_image.image %}{{ hero_image.image.url }}{% else %}{% static 'images/career360/Parent.png' %}{% endif %}"
+       alt="IKF Parent SOP">
+
+  <div class="ikf-caption">
+    {% if hero_image and hero_image.caption %}
+      {{ hero_image.caption }}
+    {% else %}
+      IKF Parent SOP
+    {% endif %}
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- ================= PURPOSE ================= -->
+<section class="ikf-section psop-purpose">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Purpose of IKF Parent SOP</h2>
+    <div class="ikf-soft">
+    <div class="psop-cols">
+      <ul class="ikf-soft">
+        <li>Sport is treated as a platform for growth, identity, and resilience — not a distraction.</li>
+        <li>Helps parents understand the process and structure of IKF programs.</li>
+        <li>Clarifies the role parents play in supporting both sporting and personal development.</li>
+      </ul>
+      <ul class="ikf-soft">
+        <li>Maintains discipline, transparency, and fairness across all IKF activities.</li>
+        <li>Promotes a positive, constructive environment for players and families.</li>
+      </ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= STEPS ================= -->
+<section class="ikf-section psop-steps">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">How it Works — 3 Simple Steps</h2>
+    <div class="ikf-soft">
+    <div class="psop-steplist">
+      <div class="step">
+        <span class="num">1</span>
+        <div>
+          <h3>Create Your Statement of Purpose (SoP)</h3>
+          <p>
+            Answer a few thoughtful questions about your child’s football interests, education priorities,
+            and family context.
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">2</span>
+        <div>
+          <h3>Get Matched to a Parent Category</h3>
+          <p>We review your SoP and map it to one of many profiles based on:</p>
+          <ul>
+            <li>Parenting style</li>
+            <li>Budget flexibility</li>
+            <li>Priority areas (academics, training, travel readiness, etc.)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step">
+        <span class="num">3</span>
+        <div>
+          <h3>Receive a Personalized IKF 360 Roadmap</h3>
+          <p>
+            You’ll get a region-specific list of verified coaches, tutors, and services — budget-aligned,
+            outcome-based, with 3–6 month check-ins.
+          </p>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= WHAT YOU'LL GAIN ================= -->
+<section class="ikf-section psop-gain">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">What You’ll Gain</h2>
+    <div class="ikf-soft">
+      <table class="gain-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>What It Means for You</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Parent-first personalization</td>
+            <td>You’re at the center of your child’s football plan.</td>
+          </tr>
+          <tr>
+            <td>Verified experts</td>
+            <td>Every recommendation is vetted for quality and ethics.</td>
+          </tr>
+          <tr>
+            <td>Academic compatibility</td>
+            <td>Football supports — not competes with — education.</td>
+          </tr>
+          <tr>
+            <td>Cost-free and no pressure</td>
+            <td>You decide how and when to engage services.</td>
+          </tr>
+          <tr>
+            <td>Dynamic goal setting</td>
+            <td>Plans evolve as your child’s needs, interests, and context change.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="ikf-section psop-cta">
+  <div class="ikf-wrap">
+    <div class="cta-card">
+      <h2>Ready to Start?</h2>
+      <p>
+        IKF 360 is built to support families — not sell to them. Your journey starts with a single step.
+        Share your Parent SOP and we’ll do the rest.
+      </p>
+      <div class="cta-actions">
+        <a class="cta-btn"
+           href="https://docs.google.com/forms/d/e/1FAIpQLSefRJj9rFCmY6VPicIIN0rcAtF5OU7Y55z3NuLhuUFTViwBKQ/viewform"
+           target="_blank" rel="noopener">
+          Apply Now
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock content %}

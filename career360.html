@@ -1,0 +1,589 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  :root{
+    --ikf-yellow:#ffc300;
+    --ink:#0f172a;
+    --muted:#4b5563;
+    --line:#e5e7eb;
+    --ring:#eaeef4;
+    --butter: rgba(255,195,0,.10);
+    --butter-border: rgba(255,195,0,.28);
+    --accent:#ffc300;
+  }
+
+  /* ===== Base layout ===== */
+  .ikf-wrap{
+    max-width:1100px;
+    margin:10px auto 0;
+    padding:0 10px;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  .ikf-section{
+    padding:26px 0 32px;
+  }
+
+  .ikf-soft{
+    background:#fff;
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    box-shadow:0 14px 34px rgba(15,23,42,.06);
+    padding:18px 20px;
+  }
+
+  .ikf-h2{
+    font-size:28px;
+    font-weight:700;
+    color:var(--ink);
+    margin:0 0 14px;
+    text-align:left;
+  }
+
+  /* ================= HERO ================= */
+  .fod-hero{
+    padding-top:8px;
+  }
+
+  .fod-hero__grid{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  @media(min-width:900px){
+    .fod-hero__grid{
+      display:grid;
+      grid-template-columns:minmax(0,0.9fr) minmax(0,1.2fr); /* text | bigger image */
+      gap:40px;
+      align-items:center;
+    }
+  }
+
+  .fod-hero__left{
+    max-width:760px;
+    display:flex;
+    flex-direction:column;
+    padding-right:8px;
+  }
+
+  .fod-hero__brand{
+    font-size:40px;
+    font-weight:800;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+
+  .fod-hero__subtitle{
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 10px;
+    color:var(--ink);
+  }
+
+  .fod-hero__lead{
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+    margin:0 0 6px;
+  }
+
+  .fod-hero__chips{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:12px;
+  }
+  .fod-chip{
+    width:60px;
+    height:50px;
+    border-radius:10px;
+    background:var(--ikf-yellow);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 14px rgba(0,0,0,.10);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .fod-chip:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,.14);
+  }
+  .fod-chip img{
+    width:18px;
+    height:18px;
+    object-fit:contain;
+  }
+
+  .fod-hero__right{ width:100%; }
+
+  .fod-hero__media{
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(2,6,23,.18), 0 1px 0 var(--line) inset;
+    background:#000;
+    width:100%;
+    aspect-ratio:16 / 9;
+  }
+
+  .fod-hero__img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    object-position:center;
+  }
+
+  /* ================= INFO (two cards) ================= */
+  .fod-info-columns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .fod-card{
+    flex:1 1 280px;
+  }
+  .fod-card h3{
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .fod-card p{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--muted);
+    margin:0 0 8px;
+  }
+
+  /* ================= TABLE ================= */
+  .fod-table-shell{
+    border:1px solid var(--ring);
+    border-radius:12px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 10px 22px rgba(2,6,23,.05);
+  }
+  .fod-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:15px;
+  }
+  .fod-table th,
+  .fod-table td{
+    padding:12px 16px;
+    text-align:left;
+    border-bottom:1px solid var(--ring);
+  }
+  .fod-table th{
+    background:#fffef2;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .fod-table tr:nth-child(even){
+    background:#fafafa;
+  }
+
+  /* ================= SUPPORT CARDS ================= */
+  .fod-support-text{
+    font-size:15px;
+    line-height:1.7;
+    color:var(--muted);
+    margin:0 0 12px;
+  }
+
+  .fod-support-columns{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .fod-support-card{
+    flex:1 1 320px;
+    min-width:260px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .fod-support-card h3{
+    font-size:18px;
+    font-weight:600;
+    margin:0 0 6px;
+    color:var(--ink);
+  }
+  .fod-support-card p{
+    margin:0;
+    font-size:15px;
+    color:var(--muted);
+    line-height:1.6;
+  }
+  .fod-support-icons{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-left:16px;
+  }
+
+  /* ================= CTA ================= */
+  .fod-cta{
+    width:min(1100px,94vw);
+    margin:10px auto 40px;
+    padding:22px 18px 20px;
+    background:
+      radial-gradient(600px 220px at 10% -10%, rgba(255,195,0,.10), transparent 60%),
+      radial-gradient(600px 220px at 90% 110%, rgba(255,195,0,.10), transparent 60%),
+      linear-gradient(180deg, rgba(255,195,0,.12), rgba(255,195,0,.06));
+    border-radius:16px;
+    border:1px solid rgba(255,195,0,.35);
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+    text-align:center;
+  }
+  .fod-cta h3{
+    margin:0 0 8px;
+    font-size:24px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .fod-cta p{
+    margin:0 auto 14px;
+    max-width:60ch;
+    font-size:15px;
+    line-height:1.7;
+    color:#334155;
+  }
+  .fod-cta-row{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .fod-btn{
+    background:var(--ikf-yellow);
+    color:#111827;
+    font-weight:800;
+    padding:10px 16px;
+    border-radius:999px;
+    text-decoration:none;
+    border:1px solid #d2a900;
+    box-shadow:0 10px 24px rgba(0,0,0,.12);
+    font-size:14px;
+    transition:transform .15s ease, box-shadow .15s ease, background .12s ease;
+  }
+  .fod-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 14px 30px rgba(0,0,0,.18);
+    background:#ffd84d;
+  }
+  .fod-btn.ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid rgba(17,24,39,.25);
+    font-weight:700;
+  }
+  .fod-btn.ghost:hover{
+    background:rgba(255,195,0,.12);
+  }
+
+  /* ================= FAQ ================= */
+  .fod-faq-container{
+    border-top:1px solid var(--ring);
+    margin-top:6px;
+  }
+  .fod-faq-item{
+    border-bottom:1px solid var(--ring);
+  }
+  .fod-faq-q{
+    padding:14px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:400;
+    color:var(--ink);
+  }
+  .fod-faq-q span{ font-size:18px; }
+  .fod-faq-q:hover{
+    background:#f9fafb;
+  }
+  .fod-faq-a{
+    max-height:0;
+    overflow:hidden;
+    padding:0;
+    transition:max-height .3s ease, padding .3s ease;
+  }
+  .fod-faq-q.open + .fod-faq-a{
+    max-height:320px;
+    padding:8px 0 12px;
+  }
+  .fod-faq-a p,
+  .fod-faq-a ul{
+    margin:0;
+    font-size:14px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .fod-faq-a ul{
+    padding-left:20px;
+    list-style:disc;
+  }
+
+  /* ================= Mobile tweaks ================= */
+  @media(max-width:768px){
+    .ikf-wrap{ padding:0 14px; }
+    .fod-hero__media{ aspect-ratio:4 / 3; }
+    .fod-support-card{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .fod-support-icons{
+      flex-direction:row;
+      margin-left:0;
+    }
+    .fod-table-shell{
+      overflow:auto;
+    }
+    .fod-table{
+      min-width:560px;
+    }
+  }
+</style>
+
+<!-- ============ HERO ============ -->
+<section class="ikf-section fod-hero">
+  <div class="ikf-wrap">
+    <div class="fod-hero__grid">
+      <div class="fod-hero__left">
+        <h1 class="fod-hero__brand">Field Of Dreams Campaign</h1>
+        <p class="fod-hero__subtitle"> Empowering Futures Through Football</p>
+        <p class="fod-hero__lead">
+          A mission under <strong>IKF 360</strong> – nurturing not just football players, but well-rounded
+          individuals ready to lead life with purpose, strength, and skill.
+        </p>
+        <div class="fod-hero__chips">
+          <a href="mailto:career360@indiakhelofootball.com" class="fod-chip" aria-label="Email">
+            <img src="{% static 'images/career360/Vector1.svg' %}" alt="">
+          </a>
+          <a href="{% static 'pdf/brochure.pdf' %}" download class="fod-chip" aria-label="Download Brochure">
+            <img src="{% static 'images/career360/arrow9.png' %}" alt="">
+          </a>
+        </div>
+      </div>
+<div class="fod-hero__right">
+  <div class="fod-hero__media ikf-media">
+
+    <img class="fod-hero__img"
+         loading="lazy"
+         src="{% if hero_image and hero_image.image %}{{ hero_image.image.url }}{% else %}{% static 'images/career360/field4.png' %}{% endif %}"
+         alt="Field Of Dreams">
+
+    <div class="ikf-caption">
+      {% if hero_image and hero_image.caption %}
+        {{ hero_image.caption }}
+      {% else %}
+        Field Of Dreams
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+
+      
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFO ============ -->
+<section class="ikf-section fod-info">
+  <div class="ikf-wrap">
+    <div class="fod-info-columns">
+      <div class="ikf-soft fod-card">
+        <h3>A Vision Beyond the Pitch</h3>
+        <p><em>Field of Dreams</em> is a powerful social impact initiative by IKF 360 that supports aspiring athletes on and off the field. Our approach blends professional football development with critical life skills and modern literacy, enabling young players to survive challenges, navigate life, and thrive in any environment.</p>
+        <p>We aim to build resilient, skilled, and emotionally intelligent footballers through a holistic development framework.</p>
+      </div>
+      <div class="ikf-soft fod-card">
+        <h3>Your Support, Their Dream</h3>
+        <p>Every child deserves a chance. IKF’s Field of Dreams categorizes player pathways to tailor their development journey and connect them with sponsors, mentors, and experts who can amplify their growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TABLE ============ -->
+<section class="ikf-section fod-table-section">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Field Of Dreams Campaign Categories</h2>
+    <div class="ikf-soft">
+    <div class="fod-table-shell">
+      <table class="fod-table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Focus</th>
+            <th>Age Group</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Future Champions</td>
+            <td>Player Development + Life Skills</td>
+            <td>All Ages</td>
+          </tr>
+          <tr>
+            <td>Books &amp; Boots</td>
+            <td>Player Development + Literacy Skills</td>
+            <td>11th &amp; 12th Std</td>
+          </tr>
+          <tr>
+            <td>Heal To Play</td>
+            <td>Player Development + Medic Rehab</td>
+            <td>All Ages</td>
+          </tr>
+          <tr>
+            <td>Artist That Kicks</td>
+            <td>Player Development + Life Skills + Extracurriculars</td>
+            <td>All Ages</td>
+          </tr>
+          <tr>
+            <td>Maidaan Ki Rani</td>
+            <td>Female Player Development + Life Skills</td>
+            <td>All Ages</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="ikf-section fod-support">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Field Of Dreams – Your Support, Their Dream</h2>
+    <div class="ikf-soft">
+    <p class="fod-support-text">
+      Help us create leaders, not just football players. Your contribution fuels training, education, healthcare,
+      and mentorship for under-resourced players across India.
+    </p>
+
+    <div class="fod-support-columns">
+      <div class="ikf-soft fod-support-card">
+        <div>
+          <h3>Sponsor a Player</h3>
+          <p>Fund a child’s journey through any of the Field Of Dreams categories.</p>
+        </div>
+        <div class="fod-support-icons">
+          <a href="mailto:career360@indiakhelofootball.com" class="fod-chip">
+            <img src="{% static 'images/career360/Vector1.svg' %}" alt="">
+          </a>
+          <a href="https://wa.me/918850119762" target="_blank" rel="noopener" class="fod-chip">
+            <img src="{% static 'images/career360/Vector.svg' %}" alt="">
+          </a>
+        </div>
+      </div>
+
+      <div class="ikf-soft fod-support-card">
+        <div>
+          <h3>Adopt a Program</h3>
+          <p>Back an entire sub-project like Maidaan Ki Rani or Heal To Play.</p>
+        </div>
+        <div class="fod-support-icons">
+          <a href="mailto:career360@indiakhelofootball.com" class="fod-chip">
+            <img src="{% static 'images/career360/Vector1.svg' %}" alt="">
+          </a>
+          <a href="https://wa.me/918850119762" target="_blank" rel="noopener" class="fod-chip">
+            <img src="{% static 'images/career360/Vector.svg' %}" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="fod-cta">
+  <h3>Support Field Of Dreams</h3>
+  <p>Sponsor a player or adopt a program — make a real impact.</p>
+  <div class="fod-cta-row">
+    <a href="mailto:career360@indiakhelofootball.com" class="fod-btn">Email Us</a>
+    <a href="https://wa.me/918850119762" target="_blank" rel="noopener" class="fod-btn ghost">WhatsApp</a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="ikf-section fod-faq-section">
+  <div class="ikf-wrap">
+    <h2 class="ikf-h2">Frequently Asked Questions</h2>
+    <div class="ikf-soft">
+      <div class="fod-faq-container">
+
+        <div class="fod-faq-item">
+          <div class="fod-faq-q" onclick="fodxToggle(this)">
+            What is the Field Of Dreams campaign?<span>+</span>
+          </div>
+          <div class="fod-faq-a">
+            <p>Field Of Dreams is a social impact initiative by IKF Career360 that combines football development with life skills, education, rehab, and emotional well-being.</p>
+          </div>
+        </div>
+
+        <div class="fod-faq-item">
+          <div class="fod-faq-q" onclick="fodxToggle(this)">
+            Who benefits from this campaign?<span>+</span>
+          </div>
+          <div class="fod-faq-a">
+            <p>Under-resourced footballers of all ages, including girls and injured players—each matched with the right pathway and support.</p>
+          </div>
+        </div>
+
+        <div class="fod-faq-item">
+          <div class="fod-faq-q" onclick="fodxToggle(this)">
+            What are the program categories?<span>+</span>
+          </div>
+          <div class="fod-faq-a">
+            <ul>
+              <li>Future Champions</li>
+              <li>Books &amp; Boots</li>
+              <li>Heal To Play</li>
+              <li>Artist That Kicks</li>
+              <li>Maidaan Ki Rani</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fod-faq-item">
+          <div class="fod-faq-q" onclick="fodxToggle(this)">
+            How can I support?<span>+</span>
+          </div>
+          <div class="fod-faq-a">
+            <p>Sponsor a player, adopt a program, or donate to training, healthcare, or education — every contribution counts.</p>
+          </div>
+        </div>
+
+        <div class="fod-faq-item">
+          <div class="fod-faq-q" onclick="fodxToggle(this)">
+            Is this only for football players?<span>+</span>
+          </div>
+          <div class="fod-faq-a">
+            <p>Yes, but the program develops footballers beyond the game—ready for life, careers, and leadership.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function fodxToggle(el){
+    el.classList.toggle('open');
+    const icon = el.querySelector('span');
+    icon.textContent = el.classList.contains('open') ? '−' : '+';
+  }
+</script>
+
+{% endblock content %}

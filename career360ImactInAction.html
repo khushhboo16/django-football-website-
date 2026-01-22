@@ -1,0 +1,494 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  :root{
+    --ikf-yellow:#ffc300;
+    --ink:#0f172a;
+    --muted:#4b5563;
+    --ring:#e5e7eb;
+    --butter: rgba(255,195,0,.08);
+    --butter-border: rgba(255,195,0,.28);
+  }
+
+  /* ========= Shared layout ========= */
+  .ikf-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 10px;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  .ikf-section{
+    padding:26px 0 32px;
+  }
+  .ikf-soft{
+    background:#fff;
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    box-shadow:0 14px 34px rgba(15,23,42,.06);
+    padding:20px 22px;
+  }
+  .ikf-h2{
+    font-size:28px;
+    font-weight:600;
+    color:var(--ink);
+    margin:0 0 18px;
+    text-align:left;
+  }
+  .intro{
+    text-align:left;
+    font-size:16px;
+    line-height:1.6;
+    max-width:800px;
+    margin:0 0 18px;
+    color:#111827;
+  }
+
+  /* ========= HERO (text left, image right) ========= */
+  .pg-hero{
+    padding-top:30px;
+  }
+  .pg-hero__grid{
+    display:grid;
+    grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);
+    gap:24px;
+    align-items:center;
+  }
+  .pg-title h1{
+    font-size:42px;
+    font-weight:700;
+    margin:0 0 10px;
+  }
+  .pg-title p{
+    font-size:16px;
+    line-height:1.6;
+    color:#111827;
+    margin:12px 0 0;
+    max-width:70ch;
+  }
+  .pg-heroimg{
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 18px 44px rgba(15,23,42,.18);
+    background:#000;
+    aspect-ratio: 4/2.5;
+  }
+  .pg-heroimg img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* ========= Two-column text blocks ========= */
+  .trusted-network-columns{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:40px;
+    margin-top:10px;
+  }
+  .trusted-column{
+    flex:1 1 45%;
+    min-width:250px;
+  }
+  .trusted-column h3{
+    font-size:20px;
+    font-weight:300;
+    margin-bottom:10px;
+  }
+  .trusted-column p{
+    font-size:15px;
+    line-height:1.6;
+    margin:0 0 8px;
+  }
+
+  /* ========= Step cards / how-it-works ========= */
+  .career360-howitworks{
+    padding:8px 0 0;
+  }
+  .career360-howitworks > p{
+    font-size:15px;
+    line-height:1.6;
+    color:#333;
+    max-width:70ch;
+    margin:0 0 14px;
+  }
+  .howitworks-grid{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:space-between;
+  }
+  .step-card{
+    flex:1 1 30%;
+    padding:24px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    background:#fff;
+    transition:all 0.3s ease;
+    box-shadow:0 2px 4px rgba(0,0,0,0.05);
+  }
+  .step-card:hover,
+  .step-card.active{
+    background:linear-gradient(to top,#FFC300 0%,#FFF8E1 100%);
+    box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    border:none;
+  }
+  .step-card p{
+    font-size:15px;
+    color:#333;
+    line-height:1.6;
+    margin:0;
+  }
+  .highlight-p{
+    font-size:18px;
+    font-weight:400;
+    margin:14px 0;
+  }
+
+  /* ========= Dual bullet list ========= */
+  .dual-bullet-list{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+    gap:60px;
+    padding-left:10px;
+    margin:20px 0 20px;
+    list-style-position:inside;
+  }
+  .dual-bullet-list li{
+    flex:1;
+    font-size:16px;
+    line-height:1.5;
+    list-style-type:disc;
+    padding-right:20px;
+  }
+
+  /* ========= Partner grid ========= */
+  .partner-grid-2col{
+    padding-left:20px;
+    display:flex;
+    justify-content:space-between;
+    gap:60px;
+    margin-top:20px;
+    flex-wrap:wrap;
+  }
+  .partner-col{
+    flex:1 1 45%;
+  }
+  .partner-col p{
+    font-size:16px;
+    line-height:1.8;
+    margin:0 0 18px 0;
+  }
+
+  /* ========= Join section ========= */
+  .career360-join-section{
+    text-align:center;
+    padding:40px 0 10px;
+  }
+  .career360-join-section h2{
+    font-size:28px;
+    font-weight:400;
+    margin-bottom:15px;
+  }
+  .career360-join-section p{
+    font-size:15px;
+    line-height:1.6;
+    color:#333;
+    margin:8px 0;
+  }
+  .career360-icon-box{
+    background-color:#ffc300;
+    padding:2px;
+    border-radius:6px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:80px;
+    height:60px;
+    margin-top:20px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    transition:transform 0.2s ease;
+  }
+  .career360-icon-box:hover{
+    transform:scale(1.05);
+  }
+  .career360-icon-box img{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+  }
+
+  /* ========= Responsive ========= */
+  @media (max-width:768px){
+    .pg-hero__grid{
+      grid-template-columns:1fr;
+      gap:18px;
+    }
+    .pg-title h1{ font-size:32px; }
+    .trusted-network-columns{
+      flex-direction:column;
+      gap:20px;
+    }
+    .trusted-column{
+      flex:1 1 100%;
+      min-width:100%;
+    }
+
+    .dual-bullet-list{
+      flex-direction:column;
+      gap:12px;
+      padding-left:20px;
+    }
+    .dual-bullet-list li{
+      flex:1 1 100%;
+      padding-right:0;
+      margin-bottom:10px;
+    }
+
+    .partner-grid-2col{
+      flex-direction:column;
+      gap:16px;
+      padding-left:0;
+    }
+    .partner-col{
+      flex:1 1 100%;
+    }
+
+    .howitworks-grid{
+      flex-direction:column;
+      gap:20px;
+    }
+    .step-card{
+      flex:1 1 100%;
+    }
+
+    .career360-join-section{
+      padding:32px 10px 10px;
+    }
+    .career360-icon-box{
+      width:60px;
+      height:60px;
+    }
+  }
+</style>
+
+<!-- =============== HERO: text left, image right =============== -->
+<section class="ikf-section pg-hero">
+  <div class="ikf-wrap pg-hero__grid">
+    <div class="pg-title">
+      <h1>IKF Partnership Guidelines</h1>
+      <p>
+        At India Khelo Football (IKF), we don’t just form partnerships — we build purposeful
+        collaborations rooted in service, trust, and a shared vision for India’s football future.
+      </p>
+      <p>
+        As a Section-8 not-for-profit organization, IKF is committed to democratizing football dreams —
+        and that includes keeping our platform neutral, transparent, and free from commercial exploitation.
+      </p>
+    </div>
+
+    <div class="pg-heroimg ikf-media">
+  <img loading="lazy"
+       src="{% if hero_image and hero_image.image %}{{ hero_image.image.url }}{% else %}{% static 'images/banners/guide.png' %}{% endif %}"
+       alt="IKF Partnership Guidelines">
+
+  <div class="ikf-caption">
+    {% if hero_image and hero_image.caption %}
+      {{ hero_image.caption }}
+    {% else %}
+      IKF Partnership Guidelines
+    {% endif %}
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- =============== No Commercial Deals =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">No Commercial Deals. Only Collaborative Upliftment.</h2>
+
+      <div class="trusted-network-columns">
+        <div class="trusted-column">
+          <p>
+            IKF will not enter into any commercial agreement with partners who are part of the football
+            ecosystem — whether you're a football club, academy, coach, scout, or service provider.
+          </p>
+        </div>
+        <div class="trusted-column">
+          <p>
+            We are not here to make money off your work — we are here to work with you, as a team,
+            to uplift Indian football.
+          </p>
+        </div>
+      </div>
+
+      <p class="highlight-p">
+        IKF will not charge commissions or cutbacks for any business done by ecosystem partners.
+      </p>
+
+      <p class="intro" style="margin-bottom:10px;">
+        Instead, we encourage:
+      </p>
+
+      <div class="howitworks-grid">
+        <div class="step-card active">
+          <p>Partners to support IKF’s grassroots initiatives via CSR, donations, or sponsorship.</p>
+        </div>
+        <div class="step-card">
+          <p>Joint efforts to reach underserved players who cannot afford professional support.</p>
+        </div>
+        <div class="step-card">
+          <p>Alignment with our impact-first, non-exploitative philosophy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== Player Data Privacy =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Player Data Privacy: Uncompromised &amp; Non Negotiable</h2>
+      <p class="intro">
+        IKF does not share player data with any external partner.
+      </p>
+      <p class="intro">
+        However, we welcome genuine opportunities (trials, scholarships, training) from partners, which IKF will:
+      </p>
+
+      <ul class="dual-bullet-list">
+        <li>Share with players only if aligned with their interests, not the partner’s.</li>
+        <li>Verify for transparency and intent.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============== Promotion Section =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Promotion: Self-Funded, Purpose-Driven</h2>
+      <p class="intro">
+        While IKF offers a wide reach through its digital platforms and national on-ground presence,
+        all promotional efforts for a partner's service must be self-funded by the partner.
+      </p>
+      <p class="intro">
+        Visibility is possible only when:
+      </p>
+
+      <ul class="dual-bullet-list">
+        <li>The offering is ethical, transparent, and aligned with our values.</li>
+        <li>Promotion helps empower the ecosystem, not just sell to it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =============== Partnership = Purpose + Trust =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Partnership = Purpose + Trust</h2>
+
+      <div class="trusted-network-columns">
+        <div class="trusted-column">
+          <p>
+            IKF invites stakeholders who believe that football is a force for good — and who are ready to walk this
+            journey without commercial intent, but with collaborative spirit.
+          </p>
+        </div>
+        <div class="trusted-column" style="text-align:right;">
+          <p><strong>“We don't compete with you. We complete the ecosystem with you.”</strong></p>
+        </div>
+      </div>
+
+      <p class="intro" style="margin-top:10px;">
+        We’re proud to already collaborate with:
+      </p>
+
+      <div class="partner-grid-2col">
+        <div class="partner-col">
+          <p>Top ISL &amp; I-League clubs</p>
+          <p>Grassroots academies and NGOs</p>
+          <p>Sports psychologist</p>
+          <p>Thought leaders, coaches, and changemakers across 125+ cities</p>
+        </div>
+
+        <div class="partner-col">
+          <p>US University networks</p>
+          <p>Nutrition expert</p>
+          <p>US University networks</p>
+          <p>Sports education</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== What We Expect =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">What We Expect from Our Partners</h2>
+
+      <div class="howitworks-grid">
+        <div class="step-card active">
+          <p>Respect for IKF’s neutral and player-first approach.</p>
+        </div>
+        <div class="step-card">
+          <p>Support IKF in raising CSR, sharing success stories, and expanding our reach.</p>
+        </div>
+        <div class="step-card">
+          <p>Amplify the impact IKF is bringing to Indian society through football.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== Join the Movement =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft" style="text-align:center;">
+      <div class="career360-join-section" style="padding:0;">
+        <h2>Join the Movement</h2>
+        <p>
+          If you share our vision of building a better football future for India —<br>
+          not as a client, but as a collaborator — write to us:
+        </p>
+
+        <a href="mailto:partner@indiakhelofootball.com" class="career360-icon-box">
+          <img loading="lazy"
+               src="{% static 'images/career360/Vector1.svg' %}"
+               alt="Email Icon" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const cards = document.querySelectorAll('.step-card');
+
+  cards.forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      const container = card.closest('.howitworks-grid');
+      const activeCard = container.querySelector('.step-card.active');
+      if (activeCard && activeCard !== card) {
+        activeCard.classList.remove('active');
+      }
+      card.classList.add('active');
+    });
+  });
+</script>
+{% endblock content %}

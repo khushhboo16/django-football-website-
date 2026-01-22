@@ -1,0 +1,491 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}IKF Academy Partners | Growing Talent Together - India Khelo Football{% endblock title %}
+
+{% block meta_description %}
+Partner with India Khelo Football (IKF) as an Academy Partner. Work with IKF Regional Engagement Partners (REPs) to build transparent, merit-based pathways for player development, structured trials access, and long-term growth.
+{% endblock meta_description %}
+
+{% block meta_keywords %}
+IKF Academy Partners, India Khelo Football academy partnership, football academies India, IKF trials, scouting pathway, Regional Engagement Partners REP, grassroots football development, merit based selection
+{% endblock meta_keywords %}
+
+{% block content %}
+<div class="page-content">
+  <style>
+    :root{
+      --ikf-yellow:#ffc300;
+      --ikf-ink:#0f172a;
+      --ikf-muted:#4b5563;
+      --ikf-line:#e5e7eb;
+      --ikf-ring:#eaeef4;
+      --ikf-butter:#fffef2;
+    }
+
+    /* generic soft container (use for ALL sections) */
+    .ikf-soft{
+      background:#ffffff;
+      border:1px solid rgba(255,195,0,.35);
+      border-radius:16px;
+      box-shadow:0 14px 34px rgba(15,23,42,.06);
+      padding:20px 22px;
+    }
+
+    /* ========= HERO (TEXT LEFT, IMAGE RIGHT) ========= */
+    .trials-hero{
+      padding: 40px 0 20px;
+      background:#ffffff;
+    }
+    .trials-hero-wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:0 16px;
+      font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    .trials-hero__grid{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+    @media(min-width:900px){
+      .trials-hero__grid{
+        display:grid;
+        grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); /* text | image */
+        gap:40px;
+        align-items:center;
+      }
+    }
+    .trials-hero__left{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      max-width:680px;
+    }
+    .trials-hero__title{
+      font-size:40px;
+      font-weight:800;
+      margin:0;
+      color:var(--ikf-ink);
+    }
+    .trials-hero__subtitle{
+      font-size:18px;
+      font-weight:500;
+      margin:0;
+      color:var(--ikf-muted);
+    }
+    .trials-hero__right{ width:100%; }
+    .trials-hero__media{
+      position:relative;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 16px 40px rgba(15,23,42,.16), 0 1px 0 var(--ikf-line) inset;
+      background:#000;
+      width:100%;
+      aspect-ratio:3/2.5;
+    }
+    .trials-hero__img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+    }
+
+    /* ========= TYPO & BASE ========= */
+    p, li{
+      font-size:16px;
+      line-height:1.7;
+      color:var(--ikf-muted);
+    }
+
+    .season5-wrapper .section-content{
+      max-width:1100px;
+      margin:0 auto 50px;
+      padding:0 16px;
+    }
+
+    .season5-wrapper .dez-post-title h2{
+      font-size:22px;
+      font-weight:600;
+      color:var(--ikf-ink);
+    }
+
+    .season5-wrapper .blog-post .col-lg-4 img{
+      border-radius:18px;
+      box-shadow:0 15px 35px rgba(15,23,42,0.18);
+      width:100%;
+      height:auto;
+      display:block;
+      object-fit:cover;
+    }
+
+    /* ========= 3 CARDS (reuse funding-card look) ========= */
+    .funding-card{
+      min-height:280px;
+      border-radius:18px;
+      border:1px solid rgba(148,163,184,0.35);
+      box-shadow:0 16px 40px rgba(15,23,42,0.08);
+      background:#ffffff;
+      overflow:hidden;
+    }
+    .funding-card h3{
+      background:linear-gradient(90deg, rgba(255,195,0,0.16), rgba(255,221,102,0.6));
+      color:var(--ikf-ink);
+      border-bottom:1px solid rgba(148,163,184,0.35);
+      font-size:16px;
+      font-weight:700;
+    }
+    .funding-card ul li{
+      font-size:15px;
+      line-height:1.7;
+    }
+
+    /* Section headings */
+    .section-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:10px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size:22px;
+      font-weight:700;
+      color:var(--ikf-ink);
+    }
+
+    @media(max-width:900px){
+      .trials-hero__title{ font-size:32px; }
+      .trials-hero-wrap{ padding:0 14px; }
+      .season5-wrapper .section-content{ padding:0 14px; }
+    }
+
+    /* ===== Academy Partners Grid (replaces carousel) ===== */
+    .ikf-partner-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap:16px;
+    }
+    @media (max-width: 1100px){
+      .ikf-partner-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 850px){
+      .ikf-partner-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px){
+      .ikf-partner-grid{ grid-template-columns: 1fr; }
+    }
+
+    .ikf-partner-card{
+      background:#fff;
+      border:1px solid rgba(255,195,0,.30);
+      border-radius:16px;
+      box-shadow:0 14px 32px rgba(15,23,42,0.08);
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      height:100%;
+    }
+
+    .ikf-partner-logo{
+      width:100%;
+      border-radius:14px;
+      border:1px solid rgba(15,23,42,.08);
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .ikf-partner-logo img{
+      width:100%;
+      height:100%;
+      object-fit:contain; /* keeps logos clean */
+      padding:14px;
+      display:block;
+    }
+
+    .ikf-partner-name{
+      font-size:15px;
+      font-weight:700;
+      color:var(--ikf-ink);
+      text-align: center;
+    }
+    .ikf-partner-desc{
+      font-size:13.5px;
+      line-height:1.55;
+      color:var(--ikf-muted);
+    }
+
+    /* ===== Two-column bullets (desktop), 1-column (mobile) ===== */
+    .two-col-bullets{
+      column-count: 2;
+      column-gap: 40px;
+      padding-left: 18px;
+      margin-bottom: 0;
+    }
+    .two-col-bullets li{
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 0 0 10px 0;
+    }
+    @media (max-width: 900px){
+      .two-col-bullets{
+        column-count: 1;
+      }
+    }
+  </style>
+
+  {# ======= HERO (TEXT LEFT, IMAGE RIGHT) ======= #}
+  <section class="trials-hero">
+    <div class="trials-hero-wrap">
+      <div class="trials-hero__grid">
+        <div class="trials-hero__left">
+          <h1 class="trials-hero__title">IKF Academy Partners</h1>
+          <p class="trials-hero__subtitle">Growing Talent Together. Creating Pathways That Matter.</p>
+        </div>
+        <div class="trials-hero__right">
+          <div class="trials-hero__right">
+  <div class="trials-hero__media ikf-media">
+  <img loading="lazy"
+       src="{% if hero_image and hero_image.image %}{{ hero_image.image.url }}{% else %}{% static 'images/banners/academy7.png' %}{% endif %}"
+       alt="IKF Academy Partners"
+       class="trials-hero__img" />
+
+  <div class="ikf-caption">
+    {% if hero_image and hero_image.caption %}
+      {{ hero_image.caption }}
+    {% else %}
+      IKF Academy Partners
+    {% endif %}
+  </div>
+</div>
+
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container m-t40 season5-wrapper">
+    <div class="section-content">
+
+      {# ===== INTRO (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="dez-post-title">
+          <h2 class="h5 m-t0">Academy Partner</h2>
+        </div>
+        <p class="m-b10 text-justify">
+          India Khelo Football (IKF) recognizes football academies as the first builders of a player’s dream.
+          Our Academy Partners are not just feeders into trials—they are strategic collaborators who work closely with IKF’s
+          Regional Engagement Partners (REPs) to ensure talent development, fair access, and long-term player growth.
+        </p>
+        <p class="m-b0 text-justify">
+          This partnership is designed to be clear, transparent, and mutually empowering, where academies retain their identity
+          while gaining access to national opportunities.
+        </p>
+      </div>
+
+      {# ===== MODEL + ECOSYSTEM (TEXT LEFT, IMAGE RIGHT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="row blog-post blog-md date-style-2" style="display:flex; align-items:center;">
+          <div class="col-lg-8 col-md-8 col-sm-7 order-1">
+            <div class="dez-post-title">
+              <h2 class="h5 m-t0">The IKF Academy Partnership Model</h2>
+            </div>
+
+            <p class="m-b10 text-justify">
+              IKF follows a collaborative, on-ground partnership model where Academy Partners and REPs work in sync—each with defined roles,
+              shared objectives, and aligned outcomes.
+            </p>
+
+            <div class="dez-post-title" style="margin-top:10px;">
+              <h2 class="h5 m-t0">How the Ecosystem Works</h2>
+            </div>
+
+            <p class="m-b10"><strong>Academy Partner ↔ REP ↔ IKF Trials</strong></p>
+            <ul class="m-l0 two-col-bullets">
+              <li>Academy Partners focus on training, discipline, and day-to-day player development</li>
+              <li>REPs act as the local bridge—coordinating trials, communication, and compliance</li>
+              <li>IKF provides the national platform, structured trials, and professional scouting access</li>
+            </ul>
+            <p class="m-t10 m-b0">This ensures clarity, fairness, and seamless execution across regions.</p>
+          </div>
+
+          <div class="col-lg-4 col-md-4 col-sm-5 order-2 m-b30">
+  <div class="ikf-media" style="height:100%; border-radius:18px; overflow:hidden;">
+    <img loading="lazy"
+         src="{% static 'images/banners/academy1.png' %}"
+         alt="Academy Partnership Model"
+         style="width:100%; height:100%; object-fit:cover; display:block;" />
+
+    <div class="ikf-caption">
+      {% if page_images|length > 1 and page_images.1.caption %}
+        {{ page_images.1.caption }}
+      {% else %}
+        Academy Partnership Model
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+        </div>
+      </div>
+
+      {# ===== ROLE OF ACADEMY PARTNERS (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="section-head">
+          <h2>Role of Academy Partners</h2>
+        </div>
+        <p>
+          As an IKF Academy Partner, your academy plays a central role in identifying, preparing, and supporting players.
+        </p>
+        <p class="m-b10"><strong>Academy Partners:</strong></p>
+        <ul class="two-col-bullets">
+          <li>Nominate and recommend players for IKF Trials through the assigned REP</li>
+          <li>Prepare players according to IKF trial standards and age criteria</li>
+          <li>Support ethical, merit-based selection—free from favoritism</li>
+          <li>Act as long-term development centers for identified players</li>
+          <li>Align with IKF values of inclusion, transparency, and opportunity</li>
+        </ul>
+      </div>
+
+      {# ===== ROLE OF REPs (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="section-head">
+          <h2>Role of REPs (Regional Engagement Partners)</h2>
+        </div>
+        <p class="m-b10">REPs ensure smooth coordination and fairness on the ground by:</p>
+        <ul class="two-col-bullets">
+          <li>Acting as the official IKF point of contact for academies</li>
+          <li>Facilitating academy access to IKF Trials and trial information</li>
+          <li>Coordinating logistics, timelines, and documentation</li>
+          <li>Ensuring transparent communication between academies and IKF</li>
+          <li>Supporting academies in aligning with IKF processes</li>
+        </ul>
+        <p class="m-t10 m-b0">This structure removes ambiguity and ensures equal access for all partner academies.</p>
+      </div>
+
+      {# ===== WHAT ACADEMY PARTNERS GAIN (3 CARDS) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="section-head">
+          <h2>What Academy Partners Gain</h2>
+        </div>
+        <p class="m-b20">IKF Academy Partners are valued contributors to the ecosystem and benefit from:</p>
+
+        <div class="row">
+          <div class="col-12 col-lg-4 mb-3 mb-lg-0">
+            <div class="d-flex flex-column funding-card">
+              <h3 class="rounded-top m-0 p-3 text-center">Access &amp; Opportunity</h3>
+              <ul class="flex-grow-1 m-l20 m-t20 m-b20 p-2">
+                <li>Direct access to IKF State, Zonal, and National Trials via REPs</li>
+                <li>Exposure to ISL, I-League, and professional club scouts</li>
+                <li>A clear and recognized pathway from academy to national platform</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4 mb-3 mb-lg-0">
+            <div class="d-flex flex-column funding-card">
+              <h3 class="rounded-top m-0 p-3 text-center">Recognition &amp; Visibility</h3>
+              <ul class="flex-grow-1 m-l20 m-t20 m-b20 p-2">
+                <li>Featured as an Official IKF Academy Partner</li>
+                <li>Visibility across IKF digital platforms and events</li>
+                <li>Opportunity to showcase academy success stories</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4">
+            <div class="d-flex flex-column funding-card">
+              <h3 class="rounded-top m-0 p-3 text-center">Development &amp; Support</h3>
+              <ul class="flex-grow-1 m-l20 m-t20 m-b20 p-2">
+                <li>Alignment with IKF 360 (life skills, education, mental conditioning)</li>
+                <li>Exposure to national best practices in talent identification</li>
+                <li>Long-term engagement beyond one-off trials</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# ===== MERIT PATHWAY (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="section-head">
+          <h2>A Transparent &amp; Merit-Based Pathway</h2>
+        </div>
+        <p class="m-b10">IKF maintains a non-exclusive, merit-first approach:</p>
+        <ul class="two-col-bullets">
+          <li>Selection is based solely on player performance</li>
+          <li>No guaranteed selections—only fair opportunity</li>
+          <li>Clear eligibility, trial processes, and evaluation criteria</li>
+          <li>Open communication with academies via REPs</li>
+        </ul>
+        <p class="m-b0">This ensures trust, credibility, and sustainability for all partners.</p>
+      </div>
+
+      {# ===== PARTNERS GRID (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="text-center m-b30">
+          <h2 class="h3">Our Academy Partners</h2>
+          <div class="dez-separator bg-primary"></div>
+        </div>
+
+        <div class="ikf-partner-grid">
+          {% for club in PartnerSeasonSupportIKF %}
+            <div class="ikf-partner-card">
+              <div class="ikf-partner-logo">
+                <img loading="lazy" src="/{{ club.pic }}" alt="{{ club.name }}" />
+              </div>
+              <div class="ikf-partner-name">{{ club.name }}</div>
+
+              
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {# ===== WHY CHOOSE (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="section-head">
+          <h2>Why Academies Choose IKF</h2>
+        </div>
+        <ul class="two-col-bullets">
+          <li>Respect for academy identity and autonomy</li>
+          <li>No bypassing—engagement happens through REPs</li>
+          <li>Nationwide reach without losing local control</li>
+          <li>Focus on long-term player journeys, not one-day outcomes</li>
+          <li>Trusted national platform with proven scouting credibility</li>
+        </ul>
+      </div>
+
+      {# ===== CTA (IKF-SOFT) ===== #}
+      <div class="ikf-soft m-b30">
+        <div class="section-head">
+          <h2>Become an IKF Academy Partner</h2>
+        </div>
+        <p class="m-b10">
+          If your academy is committed to ethical development, player-first values, and structured opportunity,
+          IKF welcomes you into its growing Academy Partner network.
+        </p>
+        <p class="m-b0" style="font-weight:700; color:var(--ikf-ink);">
+          Together, we strengthen the grassroots.<br>
+          Together, we open national doors.<br>
+          Together, we build football futures.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock content %}

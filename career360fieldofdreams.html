@@ -1,0 +1,197 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  :root{
+    --ikf-yellow:#ffc300;
+    --ink:#0f172a;
+    --muted:#475569;
+    --ring:#eaeef4;
+    --butter: rgba(255,195,0,.10);
+    --butter-border: rgba(255,195,0,.28);
+  }
+
+  /* ===== Layout ===== */
+  .fod-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 12px;                 /* tight gutters like Jobs/Apprentice */
+    font-family:'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    color:#0f172a;
+  }
+
+  /* ===== HERO ===== */
+  .fod-hero{
+    margin: 6px 0 10px;
+    border-radius:16px;
+    overflow:hidden;
+    background:
+      radial-gradient(800px 260px at 10% -20%, rgba(255,195,0,.18), transparent 60%),
+      radial-gradient(800px 260px at 90% 120%, rgba(255,195,0,.16), transparent 60%),
+      linear-gradient(180deg, #1f2937 0%, #0f172a 100%);
+    color:#fff;
+    box-shadow:0 18px 40px rgba(0,0,0,.12);
+  }
+  .fod-hero__inner{ padding:36px 18px 28px; }
+  .fod-kicker{ display:inline-block; padding:6px 12px; border-radius:999px;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); font-weight:700; font-size:12px; letter-spacing:.4px; }
+  .fod-title{ font-size: clamp(28px, 4.6vw, 40px); font-weight:800; margin:10px 0 6px; }
+  .fod-sub{ font-size:16px; color:#fde68a; margin:0 0 16px; font-weight:700; }
+  .fod-presented{ margin:0 0 16px; color:#e5e7eb; font-style:italic; }
+  .fod-mission{
+    margin: 8px 0 0;
+    padding:14px 16px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.20);
+    border-radius:12px;
+    color:#f8fafc;
+    line-height:1.7;
+  }
+
+  /* ===== Sections ===== */
+  .fod-section{ margin: 10px 0; }
+  .fod-h2{ font-size:28px; font-weight:700; margin:10px 0 12px; }
+
+  .soft-card{
+    background:var(--butter);
+    border:1px solid var(--butter-border);
+    border-radius:12px;
+    box-shadow:0 12px 26px rgba(2,6,23,.06);
+  }
+  .fod-copy{ color:#334155; line-height:1.7; margin:0; }
+
+  /* ===== Table ===== */
+  .table-wrap{ overflow-x:auto; margin-top:12px; }
+  table.fod-table{
+    width:100%; border-collapse:separate; border-spacing:0; font-size:15px;
+    border:1px solid var(--butter-border); border-radius:12px; overflow:hidden; background:#fff;
+    box-shadow:0 10px 24px rgba(2,6,23,.06);
+  }
+  .fod-table th, .fod-table td{ padding:14px 16px; text-align:left; border-bottom:1px solid #edf2f7; }
+  .fod-table th{ background:#fffef2; font-weight:700; }
+  .fod-table tr:last-child td{ border-bottom:none; }
+  .fod-table tbody tr:nth-child(odd){ background:#fafafa; }
+
+  /* ===== Donate cards ===== */
+  .donate-grid{ display:flex; gap:16px; flex-wrap:wrap; }
+  .donate-card{ flex:1 1 320px; padding:16px; border-left:4px solid var(--ikf-yellow); }
+  .donate-cta{
+    display:inline-flex; align-items:center; justify-content:center;
+    margin-top:10px; padding:10px 18px; border-radius:12px; font-weight:800;
+    background:var(--ikf-yellow); color:#111827; text-decoration:none;
+    border:1px solid color-mix(in oklab, #ffc300 55%, #000);
+    box-shadow:0 12px 26px rgba(0,0,0,.12);
+  }
+  .donate-cta:hover{ transform:translateY(-1px); box-shadow:0 16px 32px rgba(0,0,0,.16); }
+
+  /* ===== Contact ===== */
+  .contact-slab{
+    margin: 8px 0 20px;
+    padding: 22px 18px;
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    background:
+      radial-gradient(600px 220px at 10% -10%, rgba(255,195,0,.10), transparent 60%),
+      radial-gradient(600px 220px at 90% 110%, rgba(255,195,0,.10), transparent 60%),
+      linear-gradient(180deg, rgba(255,195,0,.12), rgba(255,195,0,.06));
+    text-align:center;
+    box-shadow:0 18px 40px rgba(0,0,0,.08);
+  }
+  .contact-row{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:8px; }
+  .contact-icon{
+    width:56px; height:56px; border-radius:10px; background:var(--ikf-yellow);
+    display:inline-flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.10);
+  }
+  .contact-icon img{ width:26px; height:26px; object-fit:contain; }
+  .tagline{ margin:10px 0 0; font-weight:700; color:#374151; }
+</style>
+
+<div class="fod-wrap">
+
+  <!-- HERO -->
+  <section class="fod-hero">
+    <div class="fod-hero__inner">
+      <span class="fod-kicker">IKF 360 • Social Impact</span>
+      <h1 class="fod-title">Field of Dreams Campaign</h1>
+      <p class="fod-sub">Empowering Futures Through Football</p>
+      <p class="fod-presented">Presented by <strong>India Khelo Football (IKF)</strong></p>
+
+      <p class="fod-mission">
+        A mission under IKF 360 — nurturing not just football players but well-rounded individuals
+        ready to lead life with purpose, strength, and skill.
+      </p>
+    </div>
+  </section>
+
+  <!-- Vision -->
+  <section class="fod-section">
+    <h2 class="fod-h2">A Vision Beyond the Pitch</h2>
+    <div class="soft-card" style="padding:14px 16px;">
+      <p class="fod-copy">
+        Field of Dreams is a powerful social impact initiative by IKF 360 that supports aspiring athletes on and off the field.
+        Our approach blends professional football development with critical life skills and modern literacy, enabling young
+        players to survive challenges, navigate life, and thrive in any environment.
+      </p>
+    </div>
+  </section>
+
+  <!-- Categories table -->
+  <section class="fod-section">
+    <h2 class="fod-h2">Field Of Dreams — Your Support, Their Dream</h2>
+    <p class="fod-copy">Every child deserves a chance. IKF’s Field of Dreams categorizes player pathways to tailor their development journey and connect them with sponsors, mentors, and experts who can amplify their growth.</p>
+
+    <div class="table-wrap">
+      <table class="fod-table">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Focus</th>
+            <th>Age Group</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Future Champions</td><td>Player Development + Life Skills</td><td>All Ages</td></tr>
+          <tr><td>Books &amp; Boots</td><td>Development + Literacy Skills</td><td>11th &amp; 12th Std</td></tr>
+          <tr><td>Heal To Play</td><td>Development + Medic Rehab</td><td>All Ages</td></tr>
+          <tr><td>That Kicks</td><td>Development + Life Skills + Extracurriculars</td><td>All Ages</td></tr>
+          <tr><td>Maidaan Ki Rani</td><td>Female Development + Life Skills</td><td>All Ages</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Donate -->
+  <section class="fod-section">
+    <h2 class="fod-h2">Get Involved: Donate to Transform a Life</h2>
+    <div class="soft-card" style="padding:14px 16px;">
+      <p class="fod-copy">Help us create leaders, not just football players. Your contribution fuels training, education, healthcare, and mentorship for under-resourced players across India.</p>
+      <div class="donate-grid" style="margin-top:10px;">
+        <div class="donate-card soft-card">
+          <p class="fod-copy"><strong>Sponsor a Player</strong>: Fund a child’s journey through any Field of Dreams category.</p>
+        </div>
+        <div class="donate-card soft-card">
+          <p class="fod-copy"><strong>Adopt a Program</strong>: Back an entire sub-project like <em>Maidaan Ki Rani</em> or <em>Heal To Play</em>.</p>
+        </div>
+      </div>
+      <a href="mailto:career360@indiakhelofootball.com" class="donate-cta" style="margin-top:14px;">Donate / Partner 🤝</a>
+      <p class="fod-copy" style="margin-top:8px;">Every donation brings a dream closer to reality.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-slab">
+    <h2 class="fod-h2" style="margin-top:0;">Contact Us</h2>
+    <div class="contact-row">
+      <a class="contact-icon" href="mailto:career360@indiakhelofootball.com" aria-label="Email">
+        <img src="{% static 'images/career360/Vector1.svg' %}" alt="">
+      </a>
+      <a class="contact-icon" href="https://www.indiakhelofootball.com" target="_blank" rel="noopener" aria-label="Website">
+        <img src="{% static 'images/career360/vector4.svg' %}" alt="">
+      </a>
+    </div>
+    <p class="tagline">IKF — Building Futures, One Kick at a Time</p>
+  </section>
+
+</div>
+{% endblock content %}

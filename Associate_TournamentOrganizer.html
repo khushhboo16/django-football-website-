@@ -1,0 +1,549 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  :root{
+    --ikf-yellow:#ffc300;
+    --ikf-ink:#0f172a;
+    --ikf-muted:#4b5563;
+    --ikf-line:#e5e7eb;
+    --ikf-card:#ffffff;
+    --ikf-soft:#fffdf3;
+  }
+
+  /* ===== Base ===== */
+  .ikf-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 16px;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  .ikf-section{ padding:26px 0 32px; }
+
+  .ikf-soft{
+    background:#fff;
+    border:1px solid rgba(255,195,0,.35);
+    border-radius:16px;
+    box-shadow:0 14px 34px rgba(15,23,42,.06);
+    padding:18px 20px;
+  }
+
+  .ikf-h2{
+    font-size:28px;
+    font-weight:800;
+    color:var(--ikf-ink);
+    margin:0 0 14px;
+    text-align:left;
+    letter-spacing:-0.01em;
+  }
+
+  p, li{
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ikf-muted);
+  }
+
+  /* ===== Hero ===== */
+  .to-hero{ padding-top:18px; }
+  .to-hero__grid{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  @media(min-width:900px){
+    .to-hero__grid{
+      display:grid;
+      grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+      gap:40px;
+      align-items:center;
+    }
+  }
+
+  .hero-pill{
+    display:inline-block;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    background:#fff7d1;
+    border:1px solid rgba(255,195,0,.45);
+    color:#7a5c00;
+    padding:7px 12px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+
+  .to-title h1{
+    font-size:40px;
+    font-weight:900;
+    margin:0 0 10px;
+    color:#111827;
+    line-height:1.12;
+  }
+  .to-title p{
+    font-size:15px;
+    line-height:1.8;
+    color:var(--ikf-muted);
+    margin:0;
+    max-width:72ch;
+  }
+
+  .to-heroimg{
+    position:relative;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(2,6,23,.18), 0 1px 0 var(--ikf-line) inset;
+    background:#000;
+    width:100%;
+    aspect-ratio:16/9;
+  }
+  .to-heroimg img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* Subtle animated glow (lightweight) */
+  .to-heroimg::before{
+    content:"";
+    position:absolute;
+    inset:-30%;
+    background:radial-gradient(circle at 30% 20%, rgba(255,195,0,.35), transparent 55%),
+               radial-gradient(circle at 70% 80%, rgba(255,195,0,.22), transparent 60%);
+    animation:ikfGlow 8s ease-in-out infinite;
+    pointer-events:none;
+    mix-blend-mode:screen;
+    opacity:.55;
+  }
+  @keyframes ikfGlow{
+    0%,100%{ transform:translate3d(0,0,0) scale(1); }
+    50%{ transform:translate3d(2%, -2%, 0) scale(1.02); }
+  }
+
+  /* caption overlay */
+  .ikf-media{ position:relative; display:block; }
+  .ikf-caption{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    z-index:2;
+    font-size:13px;
+    line-height:1.35;
+    font-style:italic;
+    color:#fff;
+    text-align:right;
+    padding:6px 10px;
+    border-radius:10px;
+    max-width:85%;
+  }
+  .ikf-caption::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    border-radius:10px;
+    z-index:-1;
+  }
+
+  /* ===== Partner-style cards ===== */
+  .ikf-cards{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:14px;
+    margin-top:10px;
+  }
+  @media(max-width:1100px){
+    .ikf-cards{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+  }
+  @media(max-width:850px){
+    .ikf-cards{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  }
+  @media(max-width:520px){
+    .ikf-cards{ grid-template-columns:1fr; }
+  }
+
+  .ikf-card{
+    background:linear-gradient(180deg, #ffffff 0%, #fffdf4 100%);
+    border:1px solid rgba(15,23,42,.08);
+    border-radius:16px;
+    padding:14px 14px 16px;
+    box-shadow:0 10px 22px rgba(2,6,23,.06);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .ikf-card:hover{
+    transform:translateY(-2px);
+    border-color:rgba(255,195,0,.6);
+    box-shadow:0 16px 34px rgba(255,195,0,.18);
+  }
+
+  .ikf-card h3{
+    font-size:16px;
+    font-weight:900;
+    margin:0;
+    color:#111827;
+    line-height:1.25;
+  }
+  .ikf-card p{
+    margin:0;
+    font-size:14px;
+    line-height:1.65;
+    color:var(--ikf-muted);
+  }
+
+  /* ===== “stat” cards ===== */
+  .ikf-stats{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:14px;
+    margin-top:10px;
+  }
+  @media(max-width:900px){
+    .ikf-stats{ grid-template-columns:1fr; }
+  }
+
+  .stat{
+    border-radius:16px;
+    border:1px solid rgba(15,23,42,.08);
+    background:#fff;
+    box-shadow:0 10px 22px rgba(2,6,23,.06);
+    padding:14px 14px 16px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .stat:hover{
+    transform:translateY(-2px);
+    border-color:rgba(255,195,0,.65);
+    box-shadow:0 18px 36px rgba(255,195,0,.18);
+    background:linear-gradient(to top,#FFC300 0%,#FFF8E1 100%);
+  }
+  .stat b{
+    display:block;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:#7a5c00;
+    margin-bottom:6px;
+  }
+  .stat span{
+    display:block;
+    font-size:15px;
+    font-weight:800;
+    color:#111827;
+    line-height:1.35;
+  }
+
+  /* ===== Clean checklist ===== */
+  .ikf-list{
+    list-style:none;
+    padding-left:0;
+    margin:10px 0 0;
+  }
+  .ikf-list.two-col{
+    column-count:2;
+    column-gap:40px;
+  }
+  @media(max-width:900px){
+    .ikf-list.two-col{ column-count:1; }
+  }
+  .ikf-list li{
+    position:relative;
+    padding-left:22px;
+    margin-bottom:10px;
+    color:#374151;
+    break-inside:avoid;
+    -webkit-column-break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .ikf-list li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:10px;
+    width:8px;
+    height:8px;
+    border-radius:999px;
+    background:#facc15;
+    box-shadow:0 0 0 3px rgba(250,204,21,.25);
+  }
+
+  /* ===== How to Partner layout + CTA card ===== */
+  .request-player-section{
+    display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    gap:22px;
+    align-items:start;
+    margin-top:8px;
+  }
+  @media(max-width:900px){
+    .request-player-section{ grid-template-columns:1fr; }
+  }
+
+  .apply-box{
+    border-radius:18px;
+    border:1px solid rgba(15,23,42,.10);
+    background:linear-gradient(180deg,#ffffff 0%, #fffdf4 100%);
+    padding:18px 16px 16px;
+    text-align:left;
+    box-shadow:0 14px 34px rgba(2,6,23,.08);
+  }
+  .apply-box h3{
+    font-size:18px;
+    font-weight:900;
+    margin:0 0 8px;
+    color:#111827;
+  }
+  .apply-box p{
+    font-size:14px;
+    line-height:1.7;
+    margin:0 0 10px;
+    color:var(--ikf-muted);
+  }
+
+  .apply-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:8px;
+  }
+
+  .apply-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 16px;
+    background:#ffc300;
+    color:#111827;
+    font-weight:900;
+    font-size:14px;
+    text-decoration:none;
+    border-radius:999px;
+    border:none;
+    box-shadow:0 12px 28px rgba(255,195,0,.32);
+    transition:transform .15s ease, box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .apply-button:hover{
+    transform:translateY(-1px);
+    box-shadow:0 16px 36px rgba(255,195,0,.42);
+  }
+  .apply-button--ghost{
+    background:#fffef5;
+    border:1px solid rgba(255,195,0,.6);
+    box-shadow:none;
+  }
+  .apply-button--ghost:hover{
+    background:#ffc300;
+    box-shadow:0 16px 36px rgba(255,195,0,.25);
+  }
+  .apply-button img{ width:18px; height:18px; }
+
+  /* ===== Mobile ===== */
+  @media(max-width:768px){
+    .to-title h1{ font-size:30px; }
+    .ikf-section{ padding:22px 0 28px; }
+  }
+</style>
+
+<!-- =============== HERO =============== -->
+<section class="ikf-section to-hero">
+  <div class="ikf-wrap to-hero__grid">
+
+    <div class="to-title">
+      <span class="hero-pill">Tournament Organiser Partner</span>
+      <h1>Partner with IKF – Elevate Your Tournament</h1>
+      <p>
+        Join forces with India Khelo Football to transform your event into more than just a competition—it becomes
+        a career-launch platform for young talent.
+      </p>
+    </div>
+
+   <div class="to-heroimg ikf-media">
+  <img loading="lazy"
+       src="{% if hero_image and hero_image.image %}{{ hero_image.image.url }}{% else %}{% static 'images/banners/to2.png' %}{% endif %}"
+       alt="IKF Tournament Organiser Partnership">
+
+  <div class="ikf-caption">
+    {% if hero_image and hero_image.caption %}
+      {{ hero_image.caption }}
+    {% else %}
+      IKF Tournament Organiser Partnership
+    {% endif %}
+  </div>
+</div>
+
+
+  </div>
+</section>
+
+<!-- =============== BENEFITS =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Benefits for Organizers</h2>
+
+      <div class="ikf-cards">
+        <div class="ikf-card">
+          <h3>IKF Brand Endorsement</h3>
+          <p>Boost credibility with a trusted national platform.</p>
+        </div>
+        <div class="ikf-card">
+          <h3>Real-World Impact</h3>
+          <p>Your tournament isn’t just for trophies—it’s a gateway to future football careers.</p>
+        </div>
+        <div class="ikf-card">
+          <h3>Talent Scouting &amp; Exposure</h3>
+          <p>Exceptional players receive direct entry to IKF’s Pan-India Zonal Finals.</p>
+        </div>
+        <div class="ikf-card">
+          <h3>Amplified Visibility</h3>
+          <p>Co-branded social media exposure and spotlight when IKF-scouted players progress.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============== WHO QUALIFIES =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Who Qualifies</h2>
+      <p style="margin:0 0 6px;">
+        To ensure meaningful outcomes for players and organisers, tournaments in IKF’s network should meet these benchmarks:
+      </p>
+
+      <div class="ikf-stats">
+        <div class="stat">
+          <b>Participants</b>
+          <span>At least 250 players aged 11–17</span>
+        </div>
+        <div class="stat">
+          <b>Track record</b>
+          <span>Minimum 3 years operational history + recognition</span>
+        </div>
+        <div class="stat">
+          <b>Coverage</b>
+          <span>Official video coverage of match play</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============== WHAT IKF WILL PROVIDE =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">What IKF Will Provide</h2>
+
+      <ul class="ikf-list two-col">
+        <li>On-site certified scouts during match days.</li>
+        <li>Co-branded promotion through social media stories and posts.</li>
+        <li>Expert assessment reports for your top 5 standout players.</li>
+        <li>Acknowledgment spotlight when players move to club signings.</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============== ORGANISER RESPONSIBILITY =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Organizers’ Responsibility</h2>
+      <p style="margin:0 0 6px;">
+        A smooth partnership depends on great coordination. Here’s what we’ll need from the organiser:
+      </p>
+
+      <div class="ikf-stats">
+        <div class="stat">
+          <b>Footage</b>
+          <span>Provide video footage + digital access to matches</span>
+        </div>
+        <div class="stat">
+          <b>Logistics</b>
+          <span>Meals + schedules support for IKF scouts</span>
+        </div>
+        <div class="stat">
+          <b>Coordination</b>
+          <span>Single point of contact (SPOC) for transparency</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============== WHY THIS PARTNERSHIP MATTERS =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">Why This Partnership Matters</h2>
+
+      <ul class="ikf-list two-col">
+        <li>Position your tournament as a credible platform for talent development.</li>
+        <li>Attract stronger teams aiming for career progression.</li>
+        <li>Earn media attention by showcasing real player potential.</li>
+        <li>Align your brand with India’s fastest-growing football movement.</li>
+      </ul>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============== HOW TO PARTNER =============== -->
+<section class="ikf-section">
+  <div class="ikf-wrap">
+    <div class="ikf-soft">
+      <h2 class="ikf-h2">How to Partner</h2>
+
+      <div class="request-player-section">
+        <div class="responsibilities-list">
+          <ul class="ikf-list">
+            <li>Apply via the provided form or email.</li>
+            <li>IKF reviews your event for eligibility.</li>
+            <li>We schedule a coordination call to plan logistics.</li>
+            <li>Finalize partnership with a simple MOU synced annually.</li>
+            <li>Assign an IKF representative for event-time coordination.</li>
+            <li>Execute the tournament with full IKF collaboration and support.</li>
+          </ul>
+        </div>
+
+        <div class="apply-box">
+          <h3>Ready to Collaborate?</h3>
+          <p>Click Apply to fill the form, or message us directly.</p>
+          <p style="margin-bottom:12px;">
+            <strong>Email:</strong> sanaskriti@indiakhelofootball.com
+          </p>
+
+          <div class="apply-buttons">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSe1C0QeTmTTP-ZC9znmMfKgGhLt1aQYn6C3D8FJvFRaBAC0ag/viewform"
+               target="_blank" rel="noopener noreferrer"
+               class="apply-button">
+              Apply
+            </a>
+
+            <a href="https://wa.me/918850119762"
+               target="_blank" rel="noopener noreferrer"
+               class="apply-button apply-button--ghost" aria-label="WhatsApp">
+              <img loading="lazy" src="{% static 'images/career360/vector4.svg' %}" alt="WhatsApp">
+              &nbsp;WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock content %}
